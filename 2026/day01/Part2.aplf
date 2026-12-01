@@ -1,5 +1,3 @@
-Part2←{
-     m←{⍺,≢⍵}⌸⍎¨⍵
-     indx←3↑⍋m[;2]
-     ×/m[indx;1]
+ Part2←{
+     ⍒Calc ⍵
  }
