@@ -1,4 +1,12 @@
  Calc←{
+     ⍝ The only difference between parts 1 & 2 is the sort direction. This
+     ⍝ dop can be used to solve both by passing either ⍒ or ⍋ as the left
+     ⍝ argument
+
+     ⍝ Obtuse solution aimed purely at minimizing the number of characters
+     ×/3↑(2∘⌷⊂⍤⍺⍺⍛⌷1∘⌷)⍉{⍺,≢⍵}⌸⍎¨⍵
+
+     ⍝ Original solution that's vastly more readable & reasonable
      m←{⍺,≢⍵}⌸⍎¨⍵
      indx←3↑⍺⍺ m[;2]
      ×/m[indx;1]
