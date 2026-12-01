@@ -3,10 +3,17 @@
      ⍝ dop can be used to solve both by passing either ⍒ or ⍋ as the left
      ⍝ argument
 
-     ⍝ Obtuse solution aimed purely at minimizing the number of characters
+     ⍝ Third attempt that's even shorter and surprisingly readable:
+     ×/3↑(⊂∘⍺⍺⌷⊢/),⍨∘≢⌸⍎¨⍵
+     ⍝ It uses two new tricks I learned from this Reddit comment (but IMO the fork in my solution
+     ⍝ is a significant improvement):
+     ⍝ https://old.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19thgfuc73dab/
+
+
+     ⍝ Obtuse second attempt aimed purely at minimizing the number of characters
      ×/3↑(2∘⌷⊂⍤⍺⍺⍛⌷1∘⌷)⍉{⍺,≢⍵}⌸⍎¨⍵
 
-     ⍝ Original solution that's vastly more readable & reasonable
+     ⍝ Original solution that's leangthy, but readable & reasonable
      m←{⍺,≢⍵}⌸⍎¨⍵
      indx←3↑⍺⍺ m[;2]
      ×/m[indx;1]
