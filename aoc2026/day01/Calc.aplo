@@ -13,7 +13,7 @@
      ⍝ Obtuse second attempt aimed purely at minimizing the number of characters
      ×/3↑(2∘⌷⊂⍤⍺⍺⍛⌷1∘⌷)⍉{⍺,≢⍵}⌸⍎¨⍵
 
-     ⍝ Original solution that's leangthy, but readable & reasonable
+     ⍝ Original solution that's lengthy, but readable & reasonable
      m←{⍺,≢⍵}⌸⍎¨⍵
      indx←3↑⍺⍺ m[;2]
      ×/m[indx;1]
