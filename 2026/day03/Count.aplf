@@ -1,0 +1,5 @@
+Count←{
+    ⍝ Slow and inefficient, but I'll take any excuse I can to use ⌺ :D
+    sq←∘.∧⍨1,⊖1↑⍨⍵-1 ⍝ A ⍵×⍵ square matrix with 1's at the corners and 0's elsewhere
+    +/,{sq(⊣≡∧)⍵}⌺(2⍴⍵)⊢⍺
+}
