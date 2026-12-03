@@ -18,7 +18,7 @@ Thanks to Link, every APL function lives in its own file: `.aplf` files are func
 
 ```apl
    ⍝ Set up Link for the year you're currently working on
-   ]LINK.Create # ./2026
+   ]LINK.Create # ./aoc2026
 
    ⍝ My preferred display style
    ]Boxing on -style=mid -train=tree

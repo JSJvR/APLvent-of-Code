@@ -1,4 +1,4 @@
 ReadData←{
     ⍝ TODO: I should get away from this setup where I need to copy over the files for every year - now that I know a bit more about namespaces
-    ⊃⎕NGET('2026/Data/day',(¯2↑'0',⍕⍵),'.txt')1
+    ⊃⎕NGET('aoc2026/Data/day',(¯2↑'0',⍕⍵),'.txt')1
 }
