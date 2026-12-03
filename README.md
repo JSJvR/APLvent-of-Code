@@ -43,7 +43,62 @@ Thanks to Link, every APL function lives in its own file: `.aplf` files are func
 
 `Run` (`Run.aplf`) builds the day name, makes sure the namespace exists, and dispatches to the requested part with that day's input already loaded via `ReadData` (`ReadData.aplf`).
 
-## Useful Resources
+## Insights
+
+Useful things I learned on my APL journey⍴
+
+## Function composition operators
+
+```apl
+      ⍝ Examples of using `A f op g B` where `op` can be `∘`, `⍛`, `⍤`, or `⍥`. One 
+      ⍝ of `f` and `g` will be a dyadic function and the other will be monadic, but 
+      ⍝ which is which depends on the specific operator used. In the examples below
+      ⍝ the monadic function is `⊂` (Enclose) and the dyadic function is `,`
+      ⍝ (Catenate).
+
+      ⍝ Atop: Post-apply `f` to the output of `g`, i.e. catenate raw 'foo' and raw 'bar'
+      ⍝ and then enclose the result
+      'foo'⊂⍤,'bar' 
+┌──────┐
+│foobar│
+└──────┘
+
+      ⍝ Over: Pre-apply `g` to both `A` and `B` before calling `f`, i.e. catenate
+      ⍝ enclosed 'foo' and enclosed 'bar'
+      'foo',⍥⊂'bar' 
+┌───┬───┐
+│foo│bar│
+└───┴───┘
+
+      ⍝ Beside: Pre-apply `g` to `B` before calling `f`, i.e. catenate raw 'foo'
+      ⍝ and enclosed `bar`
+      'foo',∘⊂'bar' 
+┌─┬─┬─┬───┐
+│f│o│o│bar│
+└─┴─┴─┴───┘
+
+      ⍝ Behind: Pre-apply `f` to `A` before calling `g`, i.e. catenate enclosed
+      ⍝ 'foo' and raw 'bar'
+      'foo'⊂⍛,'bar' 
+┌───┬─┬─┬─┐
+│foo│b│a│r│
+└───┴─┴─┴─┘
+```
+
+## Partial application
+
+```apl
+      ⍝ The `∘` operator (Bind) can be used for partial application, i.e. it is used
+      ⍝ to create a monadic function from a dyadic function by pre-binding either 
+      ⍝ the left or the right argument. 
+```
+
+## Function composition using trains
+
+```
+
+```
+## Learning Resources
 
 - [APLcart](https://aplcart.info/) - A repository of APL idioms
 - [APL Wiki](https://www.aplwiki.com/)
