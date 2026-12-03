@@ -17,11 +17,17 @@ Thanks to Link, every APL function lives in its own file: `.aplf` files are func
 ## Usage
 
 ```apl
-   ⍝ Set up Link for the year you're currently working on
-   ]LINK.Create # ./aoc2026
+   ⍝ Set up Link for the root directory
+   ]LINK.Create # .
+
+   ⍝ Change current namespace to the year you're working on
+   ⎕CS 'aoc2026'
 
    ⍝ My preferred display style
    ]Boxing on -style=mid -train=tree
+
+   ⍝ Set the print width wide to prevent wrapping
+   ⎕PW←10000
 
    ⍝ Use the Run function to execute a solution for a specific day.
    ⍝ The data read from ./Data/dayXX.txt is passed as the argument to dayXX.PartY.
@@ -31,7 +37,7 @@ Thanks to Link, every APL function lives in its own file: `.aplf` files are func
    2 Run 10   ⍝ Executes day10.Part2
 
    ⍝ While working on a solution, use ReadData to load a given day's input
-   data ← ReadData 8
+   data ← #.ReadData 8
 
    ⍝ To start working on a new day, either create a dayXX directory (outside the IDE),
    ⍝ or create a new namespace to have the IDE create it for you

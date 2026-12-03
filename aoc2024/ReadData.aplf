@@ -1,1 +1,0 @@
- ReadData←{⊃⎕NGET('aoc2024/Data/day',(¯2↑'0',⍕⍵),'.txt')1}
