@@ -1,0 +1,6 @@
+ Part1←{
+     reshape←{n←⌈⍺÷⍨≢⍵ ⋄ n ⍺⍴⍵↑⍨⍺×n} ⍝ Reshape the input string to a n by ⍺ matrix, padding with spaces if necessary
+     compat←{1≥≢∪⍵~' ?'} ⍝ Are all characters in the given string "compatible", i.e. is there at most one unique non-wildcard character
+     minchars←{⍺←1 ⋄ 1=∧/compat¨↓⍉⍺ reshape ⍵:⍺ ⋄ (⍺+1)∇ ⍵} ⍝ Recursively find the length of the shortest valid repeating seq
+     (+/minchars¨⍵) (minchars∊⍵)
+ }

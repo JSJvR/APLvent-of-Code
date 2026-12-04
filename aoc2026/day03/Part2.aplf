@@ -1,5 +1,5 @@
  Part2←{
-     pairs←,∘.(,⍥⊂)⍨d←{⍵/⍥,⍳⍴⍵}'#'=↑⍵
+     pairs←,∘.(,⍥⊂)⍨{⍵/⍥,⍳⍴⍵}'#'=↑⍵
      cand←{(⍵+⊖¨|-/⍵)×∨/(¯1 1)(0 ¯1)∊×-/⍵}
      ≢pairs∩cand¨pairs ⍝ The intersection of candidate pairs and actual pairs
  }
