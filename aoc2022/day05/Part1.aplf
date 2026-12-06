@@ -1,0 +1,17 @@
+Part1←{
+    d←((0≠≢¨)⊆⊢)⍵
+    t←↑⊃d
+    boxes←~∘' '¨↓⍉t[;¯2+4×⍳⌈4÷⍨2⊃⍴t]
+    moves←(⍎¨∊∘⎕D⊆⊢)¨⊃⊢/d
+    move←{
+        (count from to)←⍵
+        b←count↑from⊃⍺
+        s←⍺
+        s[from]←⊂count↓from⊃s
+        s[to]←⊂(⍺⍺b),to⊃s
+        s
+    }
+    p1←⊃¨boxes {0=≢⍵:⍺ ⋄ (⍺ ⊖move ⊃⍵) ∇ 1↓⍵} moves ⍝ Part 1
+    p2←⊃¨boxes {0=≢⍵:⍺ ⋄ (⍺ ⊢move ⊃⍵) ∇ 1↓⍵} moves ⍝ Part 2
+    p1 p2
+}

@@ -1,0 +1,6 @@
+Part1←{
+    input←↑' '∘(≠⊆⊢)¨¨':'∘(≠⊆⊢)¨⍵
+    keys←(⊂'out'),⊃¨input[;1]
+    start←⊃⍸'you'∘≡¨keys
+    ⊢graph←(⊂⍬),zkeys∘{ ⍸+⌿⍵∘.≡⍺ }¨input[;2]
+}
