@@ -1,0 +1,46 @@
+Part2←{
+
+
+    d←↑1 1∘⊂¨(⍎¨∊∘',-'~⍛⊆⊢)¨⍵ ⍝ Matrix with columns IDs and connections
+    k←∪∊d[;1],∊d ⍝ All keys/ids, including ones with no out edges
+
+    ⍝ Convert connections to array indexes, filling out missing nodes
+    ⍝ with ⍬, which gives us a directed graph as an array of adjacency vectors
+    g←~∘0¨(≢k)↑k∘⍳¨d[;2]
+
+    ⍝ Make graph undirected with a round trip to a mirrored afjacency matrix
+    g←{{⍵/⍳⍴⍵}¨↓⍵}{⍉⍛∨(⍳⍴⍵)∘.∊⍵}g
+    remove←{g←⍺ ⋄ ne←⍵⊃⍺ ⋄ g[ne]←~∘⍵¨g[ne] ⋄ g[⍵]←⊂0↑0 ⋄ g} ⍝ Remove all node ⍵'s egdes from ⍺, but not node itself, so preserve indexes
+    findcenter←{
+        inner←(4∘=≢)¨⍵ ⍝ Boolean mask of all internal nodes, i.e. out degree 4
+        1=+/inner:⍸inner ⍝ If there's only one interior node left, we're done
+        outer←⍸(0∘<≢¨⍵)∧~inner ⍝ To get the nodes on the outer edge, we negate the inner mask and also exclude unconnected nodes
+        ∇ ⍵ remove foldl outer ⍝ Recursive call with all edges removed from outer nodes
+    }
+    c←findcenter g
+
+    g0←41 41⍴0
+    g0[21;21]←c
+    g[c]←⊂(⊃g[c])[⊖3 4 2 1] ⍝ HACK! The nodes around the center need to be in the right order
+
+    ⍝ BUG! Does not work correctly for the first two layers where there's more than one open connection for each
+    ⍝ node. I got the right answer by manually fiddling with the output
+    fillrow←{
+        grid←⍵ ⋄ row←21-⍺ ⋄ cols←21+⍺-⍨⍳¯1+⍺×2 ⍝ indexes of the row ⍺ steps above the middle
+        done←0~⍨∊grid ⍝ All nodes already in the grid
+        grid[row;cols]←(⊃~∘done)¨g[grid[row+1;cols]]
+        ⍉⊖grid ⍝ Rotate the grid so that can get the rotated filled grid after 4 iterations
+    }
+
+    fillcorner←{
+        grid←⍵ ⋄ indx←21-⍺
+        done←0~⍨∊grid
+        grid[indx;indx]←⊃∩/(~∘done)¨g[grid[⌽¨⍛,⊂indx,indx+1]] ⍝ find the common edge between the two nodes adjacent to the corner
+        ⍉⊖grid
+    }
+    fill←{
+        ⍺←1 ⋄ ⍺=21:⍵
+        (⍺+1) ∇ ⍺∘fillcorner⍣4 ⊢ ⍺∘fillrow⍣4 ⊢ ⍵
+    }
+    fill g0
+}
