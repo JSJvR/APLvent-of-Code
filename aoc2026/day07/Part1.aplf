@@ -1,9 +1,16 @@
-Part1←{
-    d←(∊∘' ,'~⍛⊆⊢)¨⍵
-    mask←{'at'≡3⊃⍵}¨d
-    loc←↑{(⍵[1]), ⍎¨3↓⍵}¨mask/d ⋄ d←d/⍨~mask
-    req←{'from'≡5⊃⍵:6⊃⍵ ⋄ ∊⍵[4 6]}¨d ⍝ Keys required for each item to be resolved
-    f←{
+ Part1←{
+     ⍝ WIP. Not a complete solution yet
+     d←(∊∘' ,'~⍛⊆⊢)¨⍵
+     mask←{'at'≡3⊃⍵}¨d
+     loc←↑{,(⍵[1]),⍎¨3↓⍵}¨mask/d ⋄ d←d/⍨~mask
+     req←{'from'≡5⊃⍵:⍵[6] ⋄ ⍵[4 6]}¨d ⍝ Keys required for each item to be resolved
 
-    }
-}
+     loc[;1]∘{⍺≢⍛≥⌈/⍺∘{⍺ ⍳ ⊂,⍵}¨⍵}¨req
+     ready←⍸loc[;1]∘{⍺≢⍛≥⌈/⍺∘{⍺ ⍳ ⊂,⍵}¨⍵}¨req
+     f←{
+        'from'≡5⊃⍵:(,⍵[1]),(⍎¨⍵[3 4]) + ⍺[⍺[;1]{⍺ ⍳ ⊂,⍵}6⊃⍵; 2 3]
+
+     }
+     loc⍪←loc {'from'≡5⊃⍵:(,⍵[1]),(⍎¨⍵[3 4]) + ⍺[⍺[;1]{⍺ ⍳ ⊂,⍵}6⊃⍵; 2 3]} ready⊃d
+     ⍝ ⌈/¨(⌊/⍳∘'FC')¨¨req
+ }
