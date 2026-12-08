@@ -27,7 +27,7 @@ Thanks to Link, every APL function lives in its own file: `.aplf` files are func
    ]Boxing on -style=mid -train=tree
 
    ⍝ Set the print width wide to prevent wrapping
-   ⎕PW←30000
+   ⎕PW←32000
 
    ⍝ Use the Run function to execute a solution for a specific day.
    ⍝ The data read from ./Data/dayXX.txt is passed as the argument to dayXX.PartY.

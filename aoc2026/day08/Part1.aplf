@@ -1,0 +1,5 @@
+ Part1←{
+     seed←6↓⊃⍵ ⋄ start←⍎16↓2⊃⍵ ⋄ len←⍎17↓3⊃⍵ ⋄ offset←≢6↓⊃⍵
+     f←{⍵,⊖⍵{⍵↑⍺↓⍨⍵-1}1+⌊(*∘0.5×∘2)⍺-⍨≢⍵} ⍝ One iteration of the algorithm, inferring step number from input length
+     len↑(start-1)↓offset∘f⍣{(len+start)≤≢⍺}⊢seed ⍝ Iterate until the output length is long enough to  contain the password
+ }

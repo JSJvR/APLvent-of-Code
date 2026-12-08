@@ -1,0 +1,11 @@
+ Part2←{
+     seed←6↓⊃⍵ ⋄ start←⍎16↓2⊃⍵ ⋄ len←⍎17↓3⊃⍵ ⋄ offset←≢6↓⊃⍵
+     g←{
+         ⍵≤offset:seed[⍵] ⍝ If the index falls in the initial seed, we're done
+         n←9○1+⌊0.5×¯1+0.5*⍨1+8×⍵+¯1-offset ⍝ The iteration in which this character was added
+         i←⍵-offset+0.5×n×n-1 ⍝ How far beyond the end of the previous step are we? I.e. the character was added as the i-th letter of step n
+         i0←i-⍨2×n ⍝ What index did this number come from?
+         ∇ i0 ⍝ Recursive call with origin index
+     }
+    g¨¨{⍵+¯1+⍳len}¨start,⍥⊂1E14+start ⍝ Part 1 & 2
+ }
