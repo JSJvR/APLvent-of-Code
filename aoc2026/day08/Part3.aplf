@@ -1,0 +1,12 @@
+ Part3←{
+     ⍝ Non-recursive, vectorized version of the same logic that's in Part 2,
+     ⍝ This allows you to run the function a fixed number of iterations with `g⍣n` or
+     ⍝ to find the solution with `g⍣≡`
+     seed←6↓⊃⍵ ⋄ start←⍎16↓2⊃⍵ ⋄ len←⍎17↓3⊃⍵ ⋄ offset←≢6↓⊃⍵
+     g←{
+         n←9○1+⌊0.5×¯1+0.5*⍨1+8×⍵+¯1-⍺
+         i0←(2×n)-⍵-⍺+0.5×n×n-1
+         (i0×⍵>⍺)+⍵×⍵≤⍺ ⍝ Return the original input for indexes that are already in the desired range, and return the calculated indexes for the rest
+     }
+     ↓seed[↑offset∘g⍣≡¨{⍵+¯1+⍳len}¨start,⍥⊂100000000000000+start] ⍝ Part 1 & 2
+ }
