@@ -1,20 +1,21 @@
- Part2←{
-     ⍝ Abandoned, non-working solution
-     d←(∊∘' ,'~⍛⊆⊢)¨⍵
-     d←d,{'-'@(=∘'x')¨'+'@(=∘'-')¨'x'@(=∘'+')⍵}¨¨{⍵[6 2 3 4 5 1]}¨d/⍨{'from'≡5⊃⍵}¨d
-     mask←{'at'≡3⊃⍵}¨d
-     loc←↑{,(⍵[1]),⍎¨3↓⍵}¨mask/d
-     find←{
-         'from'≡5⊃⍵:(,⍵[1]),(⍎¨⍵[3 4])+⍺[⍺[;1]{⍺⍳⊂,⍵}6⊃⍵;2 3]
-         (,⍵[1]),{(,1↓⍵)+0.5×-⌿⍵}⍺[⍺∘{⍺[;1]{⍺⍳⊂,⍵}⍵}¨⍵[4 6];2 3]
-     }
-     f←{
-         ⍵[;1]{(≢⍺)≥⍺⍳⊂,⍵}⊂'X':⍵
-         todo←⍺/⍨⍵[;1]∘{(≢⍺)<⍺⍳⊂,⍵}¨⊃¨⍺ ⍝ Unresolved items only
-         req←{'from'≡5⊃⍵:⍵[6] ⋄ ⍵[4 6]}¨todo ⍝ Keys required for each item to be resolved
-         ready←⍸⍵[;1]∘{⍺≢⍛≥⌈/⍺∘{⍺⍳⊂,⍵}¨⍵}¨req ⍝ Items that we have the required input for
-         0=≢ready:⍵
-         ⍵⍪↑⍵∘find¨todo[ready]
-     }
-     d∘f⍣≡⊢loc
- }
+Part2←{
+    ⍝ Abandoned, non-working solution
+    d←(∊∘' ,'~⍛⊆⊢)¨⍵
+    state←()
+    mask←{'at'≡3⊃⍵}¨d
+    state ⎕VSET {,(⍵[1]),⊂⍎¨3↓⍵}¨mask/d
+    r1←{⍵[1 6],⊂⍎¨⍵[3 4]}¨d/⍨{'from'≡5⊃⍵}¨d
+    r2←{⍵[1 4 6]}¨d/⍨{'between'≡3⊃⍵}¨d
+
+    f←{
+        3≠≢∊(a b)←⍺ ⎕VGET (↑⍵[1 2]) (⊂0):r←⍬
+        2=≢b:⍺ ⎕VSET ⊂⍵[1],⊂b+3⊃⍵
+        2=≢a:⍺ ⎕VSET ⊂⍵[2],⊂a-3⊃⍵
+    }
+    g←{
+        5≠≢∊(a b c)←⍺ ⎕VGET (↑⍵) (⊂0):r←⍬
+        1=≢a:⍺ ⎕VSET ⊂⍵[1],⊂0.5×c+b
+        1=≢b:⍺ ⎕VSET ⊂⍵[2],⊂c-⍨2×a
+        1=≢c:⍺ ⎕VSET ⊂⍵[3],⊂b-⍨2×a
+    }
+}
