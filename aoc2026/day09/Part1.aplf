@@ -1,0 +1,15 @@
+ Part1←{
+     d←↑⍵
+     mask←9⍴0 1 0 1 0 1 ⍝ Bitmask for selecting the four to the center in a ravelled 9x9 square
+     chr←'|-F7LJ.'
+     dirs←↓8 4⍴2⊥⍣¯1⊢2520100080 ⍝ Decimal encoded bitmask of which directions each character can connect to, in order N,W,E,S. The final element is the catch all that can't connect to anything.
+     valid←∊{⍵⊖4↑1}¨⍳4 ⍝ Bitmask to determine if the char to the north can connect to the south, the west can connect to east, etc.
+     out←16⍴'.' ⋄ out[1+3 5 6 9 10 12]←'F7-|LJ'
+     f←{
+        t←{⊂⍵} ⌺ 3 3⊢d
+        {∊dirs[chr⍳mask/⍵]}¨,¨,t
+        {valid/∊dirs[chr⍳mask/⍵]}¨,¨,t
+        10 10⍴{out[2⊥valid/∊dirs[chr⍳mask/⍵]]}¨,¨,t
+        }
+    {'.'≠⍵[5]}
+ }
