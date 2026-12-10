@@ -10,5 +10,5 @@
          dirs←↓8 4⍴2⊥⍣¯1⊢2520100080 ⍝ Decimal encoded bitmask of which directions each character can connect to, in order N,W,E,S. The final element is the catch all that can't connect to anything.
          t←dirs f ⍵ ⋄ dirs[7]≠←dirs[7] ⋄ dirs f t ⍝ We do two passes on every iteration. One where '.' is seen as connectable and one where it isn't
      }
-     fill⍣≡⊢d
+     (⊂fill⍣≡⊢d)⎕NPUT 'aoc2026/Data/day09-2.txt'
  }
