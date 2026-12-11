@@ -10,14 +10,16 @@ Part2←{
     }
     distances←F¨s
     starts←{start←⍸'@'=⍵}¨s
+    state←()
 
     Move←{
         cur←⍵
         dist←⍺
         new←↓dirs∘.+cur ⍝ New positions that we'll attempt to move to
         legal←{0<dist[⍵]}¨new ⍝ Is the new position legal, i.e. an open space?
-        next←state.visited~⍨(new×legal)+cur∘×¨~legal ⍝ Actual postions we'll end up at
-        next/⍨{∨/dist[cur]>dist[⍵]}¨next ⍝ Only consider moves where at least one robot made progress
+        next←(new×legal)+cur∘×¨~legal ⍝ Actual postions we'll end up at
+        ⍝next←state.visited~⍨next/⍨{∨/dist[cur]>dist[⍵]}¨next ⍝ Only consider moves where at least one robot made progress
+        next←state.visited~⍨next
         state.visited←∪state.visited,next
         next
     }
@@ -25,16 +27,17 @@ Part2←{
     Solve←{
         dist←⍺
         start←⍵
-        state←()
-        state.visited←⊂start
+
         state.count←0
-        {
+        state.visited←⊂start
+        tmp←{
             state.count+←1
             next←∪⊃,/{dist Move ⍵}¨⍵
-            next←(10⌊≢next)↑({(+/+⌈/)dist[⍵]}¨next)⊂⍤⍋⍛⌷next
+            next←(500⌊≢next)↑({+/×⍨dist[⍵]}¨next)⊂⍤⍋⍛⌷next
             ⍝ tmp←{state.maze[⍵]←'x'}¨next
             next
-        }⍣{1=≢⍺}⊢⊂start
+        }⍣{1=⌈/dist[⊃⍺]}⊢⊂start
+        ⎕←state.count
         state.count
     }
 
