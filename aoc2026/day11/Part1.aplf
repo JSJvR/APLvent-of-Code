@@ -1,0 +1,11 @@
+Part1←{
+    ⎕←'foldl' ⎕CY 'dfns'
+    instr←↓(↑' '∘(≠⊆⊢)¨⍵)[;3 5 8 9]
+    F←{
+        condition←⍎⍺{1=≢3⊃⍵:∊⍕⍺,⍵[3 4] ⋄ '1'}⍵
+        ~condition:⍺
+        'acc'∘≡⊃⍵:⍺+⍎2⊃⍵
+        ⍺-⍨⍎⊃⍵
+    }
+    2026 F foldl instr
+}

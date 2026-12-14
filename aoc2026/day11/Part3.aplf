@@ -1,0 +1,12 @@
+ Part3←{
+     ⎕←'foldl'⎕CY'dfns'
+     instr←↓(↑' '∘(≠⊆⊢)¨⍵)[;3 5 8 9]
+     Reverse←{'acc'∘≡⊃⍵:⍺-⍎2⊃⍵ ⋄ ⍺-⍨⍎⊃⍵} ⍝ Reverses the calculation, with no predicate applied
+     Predicate←{⍎⍺{1=≢3⊃⍺:∊⍕⍵,⍺[3 4] ⋄ ,'1'}⍵}
+     Inputs←{
+         inputs←⍺ Reverse ⍵ ⍝ Calculate the corresponding inputs for the given outputs
+         retained←⍺/⍨~⍵∘Predicate¨⍺ ⍝ Outputs for which the predicate evaluates to **false** are also valid inputs
+         ∪retained,inputs/⍨⍵∘Predicate¨inputs
+     }
+     ≢2026 Inputs foldl⌽instr
+ }

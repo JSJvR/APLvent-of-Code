@@ -33,7 +33,7 @@ Part2←{
         tmp←{
             state.count+←1
             next←∪⊃,/{dist Move ⍵}¨⍵
-            next←(500⌊≢next)↑({+/×⍨dist[⍵]}¨next)⊂⍤⍋⍛⌷next
+            next←(100⌊≢next)↑({+/3*⍨dist[⍵]}¨next)⊂⍤⍋⍛⌷next
             ⍝ tmp←{state.maze[⍵]←'x'}¨next
             next
         }⍣{1=⌈/dist[⊃⍺]}⊢⊂start
