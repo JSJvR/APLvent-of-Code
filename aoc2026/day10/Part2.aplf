@@ -17,7 +17,7 @@ Part2←{
         dist←⍺
         new←↓dirs∘.+cur ⍝ New positions that we'll attempt to move to
         legal←{0<dist[⍵]}¨new ⍝ Is the new position legal, i.e. an open space?
-        next←(new×legal)+cur∘×¨~legal ⍝ Actual postions we'll end up at
+        next←(new×legal)+cur∘×¨~legal ⍝ Actual positions we'll end up at
         ⍝next←state.visited~⍨next/⍨{∨/dist[cur]>dist[⍵]}¨next ⍝ Only consider moves where at least one robot made progress
         next←state.visited~⍨next
         state.visited←∪state.visited,next

@@ -1,0 +1,7 @@
+Graph←{
+    t←⍵ ⋄ n←⌈/⍴t ⋄ max←⌈/∊t ⋄ cur←⍸t=max ⋄ delta←⌈n÷2
+    dirs←2-⍨⍸↑3⍴(0 1 0)(1 0 1)
+    ends←(dirs×delta-1)∘.+⊂,⍨delta
+    dist←t∘{t←⍺ ⋄ t[⊂⍵]←1 ⋄ Walk⍣≡⊢ t}¨ends
+    ↑¯1+{⍵[ends]}¨dist
+}

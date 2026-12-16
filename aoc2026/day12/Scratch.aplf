@@ -1,0 +1,6 @@
+Scratch←{
+    ⍝ Random pieces of code I want to retain
+    w←↑m[1;3]
+    {t←⍵ ⋄ t[⍸{¯3≥⊂+/mask/,⍵}⌺3 3⊢⍵]←¯1 ⋄ t}⍣≡¨⊢⊂w
+    m←m,{t←⍵ ⋄ t[⍸{¯3≥⊂+/mask/,⍵}⌺3 3⊢⍵]←¯1 ⋄ t}⍣≡¨⊢m[;3]
+}

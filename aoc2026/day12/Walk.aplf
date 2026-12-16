@@ -1,0 +1,8 @@
+Walk←{
+    t←⍵ ⋄ n←⌈/⍴t ⋄ max←⌈/∊t ⋄ cur←⍸t=max
+    dirs←2-⍨⍸↑3⍴(0 1 0)(1 0 1)
+    next←,dirs∘.+cur
+    next←next/⍨{(⍺>0)∧⍵≤n}/¨(⌊/,⌈/)¨next
+    t[next/⍨0=t[next]]←max+1
+    t
+}
