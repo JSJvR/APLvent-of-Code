@@ -1,0 +1,11 @@
+Part1←{
+    IsNice←{
+      pairs←2,/⍵
+      hasDouble←∨/=/¨pairs
+      noForbidden←pairs≡pairs~'ab' 'cd' 'pq' 'xy'
+      hasVowels←3≤+/⍵∊'aeiou'
+      ∧/hasDouble hasVowels noForbidden
+    }
+
+    +/IsNice¨⍵
+}

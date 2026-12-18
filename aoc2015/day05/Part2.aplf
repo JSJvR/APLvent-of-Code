@@ -1,0 +1,9 @@
+ Part2←{
+     IsNice←{
+         hasDuplicatePair←∨/{2=≢⍵:¯1>-/⍵ ⋄ 3≤≢⍵}⌸2,/⍵
+         hasValidTriple←∨/=/¨(⊃,⊢/)¨3,/⍵
+         hasDuplicatePair∧hasValidTriple
+     }
+
+     +/IsNice¨⍵
+ }

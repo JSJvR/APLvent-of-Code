@@ -1,0 +1,20 @@
+ Part2←{
+     GetIndexes←{(min max)←⍺(⌊,⍥⊂⌈)⍵ ⋄ min∘+¨,⍳1+max-min}
+     GetNums←{⍎¨','∘(≠⊆⊢)⍵}
+     d←↑{'turn'≡⊃⍵:1↓⍵ ⋄ ⍵}¨' '∘(≠⊆⊢)¨⍵
+     instr←d[;1],(GetNums¨d[;2]),[1.5]GetNums¨d[;4]
+     Apply←{
+         t←⍺
+         indx←(2⊃⍵)GetIndexes 3⊃⍵
+         val←{'off'≡⊃⍵:{0⌈⍵-1}¨t[indx] ⋄ 'on'≡⊃⍵:1+t[indx] ⋄ 2+t[indx]}⍵
+         t[indx]←val
+         t
+     }
+     ApplyAll←{
+         0=≢⍵:⍺
+         (head tail)←1(↑,⍥⊂↓)⍵
+         (⍺ Apply,head)∇ tail
+     }
+     m0←1000 1000⍴0
+     +/∊m0 ApplyAll instr
+ }
